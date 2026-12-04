@@ -1,0 +1,51 @@
+# 重要：configuration.yaml 中必须使用
+#   homeassistant:
+#     packages: !include_dir_named packages
+# 不要使用 !include_dir_merge_named，否则本文件的每个顶层键
+# （sensor/template/input_number/group）都会被当成一个独立的包。
+# 文件名必须全小写（phicomm_m1.yaml），包名会取自文件名。
+
+sensor:
+  - platform: phicomm_m1
+    name: m1
+
+template:
+  - sensor:
+      - name: 空气质量
+        default_entity_id: sensor.m1_pm25
+        state: "{{ state_attr('sensor.m1', 'pm25') }}"
+        unit_of_measurement: "µg/m³"
+        icon: mdi:blur
+      - name: 甲醛
+        default_entity_id: sensor.m1_hcho
+        state: "{{ state_attr('sensor.m1', 'hcho') }}"
+        unit_of_measurement: "mg/m³"
+        icon: mdi:chemical-weapon
+      - name: 温度
+        default_entity_id: sensor.m1_temperature
+        state: "{{ state_attr('sensor.m1', 'temperature') }}"
+        unit_of_measurement: "°C"
+      - name: 湿度
+        default_entity_id: sensor.m1_humidity
+        state: "{{ state_attr('sensor.m1', 'humidity') }}"
+        unit_of_measurement: "%"
+        icon: mdi:water-percent
+
+input_number:
+  phicomm_m1_led:
+    name: 屏幕亮度
+    icon: mdi:led-on
+    initial: 50
+    min: 0
+    max: 50
+    step: 25
+
+group:
+  m1:
+    name: 空气检测仪M1
+    entities:
+      - sensor.m1_temperature
+      - sensor.m1_humidity
+      - sensor.m1_pm25
+      - sensor.m1_hcho
+      - input_number.phicomm_m1_led

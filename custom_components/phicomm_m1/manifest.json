@@ -1,0 +1,8 @@
+{
+  "domain": "phicomm_m1",
+  "name": "Phicomm M1 Air Detector",
+  "codeowners": ["@lixinb"],
+  "documentation": "https://github.com/lixinb/PhicommM1",
+  "iot_class": "local_push",
+  "version": "1.0.0"
+}
